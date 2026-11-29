@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import AddToCartButton from '../components/AddToCartButton.jsx'
+import CartLink from '../components/CartLink.jsx'
 import { productsApi } from '../services/api.js'
 
 export default function ProductDetailsPage() {
@@ -39,12 +41,15 @@ export default function ProductDetailsPage() {
                     <Link to="/" className="text-xl font-bold text-indigo-600">
                         Online Store
                     </Link>
-                    <Link
-                        to="/"
-                        className="text-sm font-medium text-slate-600 hover:text-indigo-600"
-                    >
-                        &larr; Back to catalog
-                    </Link>
+                    <div className="flex items-center gap-3">
+                        <Link
+                            to="/"
+                            className="text-sm font-medium text-slate-600 hover:text-indigo-600"
+                        >
+                            &larr; Back to catalog
+                        </Link>
+                        <CartLink />
+                    </div>
                 </div>
             </header>
 
@@ -123,6 +128,10 @@ export default function ProductDetailsPage() {
                             <p className="text-2xl font-bold text-indigo-600">
                                 ${Number(product.price).toFixed(2)}
                             </p>
+                        </div>
+
+                        <div className="flex justify-start">
+                            <AddToCartButton key={product.id} product={product} />
                         </div>
 
                         <div className="border-t border-slate-100 pt-4">

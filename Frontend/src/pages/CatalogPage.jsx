@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import CartLink from '../components/CartLink.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { categoriesApi, productsApi } from '../services/api.js'
@@ -136,6 +137,7 @@ export default function CatalogPage() {
                                 Admin panel
                             </Link>
                         )}
+                        <CartLink />
                         {user ? (
                             <>
                                 <span className="text-slate-600">{user.email}</span>

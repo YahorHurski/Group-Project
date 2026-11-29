@@ -72,6 +72,13 @@ export const authApi = {
     me: () => request('/auth/me'),
 }
 
+export const cartApi = {
+    get: () => request('/cart'),
+    add: (productId, quantity) => request('/cart/items', { method: 'POST', body: { productId, quantity } }),
+    update: (productId, quantity) => request(`/cart/items/${productId}`, { method: 'PUT', body: { quantity } }),
+    remove: (productId) => request(`/cart/items/${productId}`, { method: 'DELETE' }),
+}
+
 export const categoriesApi = {
     list: () => request('/categories'),
     create: (data) => request('/categories', { method: 'POST', body: data }),

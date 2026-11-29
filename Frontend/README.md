@@ -67,6 +67,12 @@ During development, Vite proxies `/api` to the backend (`http://localhost:5007` 
 
 ---
 
+## 🛒 Shopping Cart
+
+Signed-in users get an **Add to cart** button in the catalog and on the product page, a **Cart (n)** link in the header and the `/cart` page (change quantity up to the stock, remove items, see the total). Guests who click **Add to cart** are sent to the login page. State lives in `src/context/CartContext.jsx`; there is no registration form yet, so accounts are created with `POST /api/auth/register`.
+
+---
+
 ## 📦 Key Dependencies
 
 | Dependency | Purpose |

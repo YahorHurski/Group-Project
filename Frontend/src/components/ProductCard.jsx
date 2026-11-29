@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import AddToCartButton from './AddToCartButton.jsx'
 
 export default function ProductCard({ product }) {
   const inStock = product.stockQuantity > 0
@@ -35,12 +36,15 @@ export default function ProductCard({ product }) {
           ${Number(product.price).toFixed(2)}
         </span>
 
-        <Link
-          to={`/products/${product.id}`}
-          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-indigo-700"
-        >
-          Details
-        </Link>
+        <div className="flex items-start gap-2">
+          <Link
+            to={`/products/${product.id}`}
+            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+          >
+            Details
+          </Link>
+          <AddToCartButton product={product} />
+        </div>
       </div>
     </article>
   )

@@ -55,6 +55,10 @@ beforeEach(() => {
     productsApi.list.mockResolvedValue([laptop, mouse])
 })
 
+vi.mock('../context/CartContext.jsx', () => ({
+    useCart: () => ({ cart: { totalQuantity: 0 }, error: '', addItem: vi.fn() }),
+}))
+
 describe('CatalogPage states', () => {
     it('shows a loading skeleton, then the products', async () => {
         const pending = deferred()

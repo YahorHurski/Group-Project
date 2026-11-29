@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
 import AdminPage from './pages/AdminPage.jsx'
+import CartPage from './pages/CartPage.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
@@ -41,15 +43,18 @@ function LoginRoute() {
 export default function App() {
     return (
         <AuthProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<CatalogPage />} />
-                    <Route path="/products/:id" element={<ProductDetailsPage />} />
-                    <Route path="/login" element={<LoginRoute />} />
-                    <Route path="/admin" element={<AdminRoute />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </BrowserRouter>
+            <CartProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/" element={<CatalogPage />} />
+                        <Route path="/products/:id" element={<ProductDetailsPage />} />
+                        <Route path="/cart" element={<CartPage />} />
+                        <Route path="/login" element={<LoginRoute />} />
+                        <Route path="/admin" element={<AdminRoute />} />
+                        <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                </BrowserRouter>
+            </CartProvider>
         </AuthProvider>
     )
 }

@@ -84,6 +84,12 @@ The user interface is built with modern usability standards in mind:
 ### Admin Panel
 ![Admin Panel](docs/images/image.png)
 
+### Add to Cart
+![Add to Cart](docs/images/image4.jpg)
+
+### Shopping Cart
+![Shopping Cart](docs/images/image5.jpg)
+
 ---
 
 ## 🔒 Security & Data Integrity
@@ -237,10 +243,10 @@ docker compose up -d --build
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding and validation (always runs, no database needed) and `ProductService` filtering against PostgreSQL |
-| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states (loading / error / empty), API filtering, URL-synced filters, API client |
+| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding and validation (always runs, no database needed); `ProductService` filtering and `CartService` against PostgreSQL |
+| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states (loading / error / empty), API filtering, URL-synced filters, cart page, API client |
 
-The `ProductService` tests need a real PostgreSQL server because search uses `ILIKE`. Start the database first (`docker compose up -d db`); each run creates and drops its own throw-away database. Use the `TEST_DB_CONNECTION` environment variable to point to another server. When no server is reachable these tests are reported as **skipped**, not failed.
+The `ProductService` and `CartService` tests need a real PostgreSQL server because search uses `ILIKE`. Start the database first (`docker compose up -d db`); each run creates and drops its own throw-away database. Use the `TEST_DB_CONNECTION` environment variable to point to another server. When no server is reachable these tests are reported as **skipped**, not failed.
 
 ---
 

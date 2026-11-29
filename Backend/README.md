@@ -169,6 +169,21 @@ Product body: `name` (1–200), `description` (≤ 2000, optional), `price` (0 �
 
 ---
 
+## 🛒 Cart API
+
+All endpoints require a signed-in user (`401` without a token). The cart belongs to the user in the token. Every successful call returns the whole cart: `items`, `totalQuantity`, `totalPrice` (calculated on the server from current prices).
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/cart` | Current cart |
+| `POST` | `/api/cart/items` | Add `{ productId, quantity }` (adds to the existing quantity). `404` unknown product, `409` not enough stock |
+| `PUT` | `/api/cart/items/{productId}` | Set `{ quantity }` (≥ 1). `404` not in the cart, `409` not enough stock |
+| `DELETE` | `/api/cart/items/{productId}` | Remove the product. `404` not in the cart |
+
+Adding to the cart does not reserve stock.
+
+---
+
 ## 🧪 Tests
 
 `dotnet test ../Backend.Tests` runs the xUnit suite (see the root README): HTTP-level tests of the `/api/products` filters work without a database, while the `ProductService` tests need PostgreSQL (`docker compose up -d db`) and are skipped when it is unreachable.

@@ -17,12 +17,22 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = useCallback(async (email, password) => {
-    const response = await authApi.login(email, password)
+  // Login and registration both answer with a token and the user.
+  const startSession = useCallback((response) => {
     setToken(response.token)
     setUser(response.user)
     return response.user
   }, [])
+
+  const login = useCallback(
+    async (email, password) => startSession(await authApi.login(email, password)),
+    [startSession],
+  )
+
+  const register = useCallback(
+    async (email, password) => startSession(await authApi.register(email, password)),
+    [startSession],
+  )
 
   const logout = useCallback(() => {
     setToken(null)
@@ -30,8 +40,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ user, loading, login, logout, isAdmin: user?.role === 'Admin' }),
-    [user, loading, login, logout],
+    () => ({ user, loading, login, register, logout, isAdmin: user?.role === 'Admin' }),
+    [user, loading, login, register, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

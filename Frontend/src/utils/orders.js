@@ -1,7 +1,7 @@
 export const money = (value) => `$${Number(value).toFixed(2)}`
 
 export const formatDate = (value) =>
-    new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
 export const ORDER_STATUSES = ['Pending', 'Paid', 'Shipped', 'Delivered', 'Cancelled']
 

@@ -138,6 +138,14 @@ export default function CatalogPage() {
                             </Link>
                         )}
                         <CartLink />
+                        {user && (
+                            <Link
+                                to="/orders"
+                                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100"
+                            >
+                                My orders
+                            </Link>
+                        )}
                         {user ? (
                             <>
                                 <span className="text-slate-600">{user.email}</span>

@@ -79,6 +79,16 @@ export const cartApi = {
     remove: (productId) => request(`/cart/items/${productId}`, { method: 'DELETE' }),
 }
 
+export const ordersApi = {
+    create: () => request('/orders', { method: 'POST' }),
+    mine: () => request('/orders'),
+}
+
+export const adminOrdersApi = {
+    list: (status = '') => request(status ? `/admin/orders?status=${encodeURIComponent(status)}` : '/admin/orders'),
+    updateStatus: (id, status) => request(`/admin/orders/${id}/status`, { method: 'PUT', body: { status } }),
+}
+
 export const categoriesApi = {
     list: () => request('/categories'),
     create: (data) => request('/categories', { method: 'POST', body: data }),

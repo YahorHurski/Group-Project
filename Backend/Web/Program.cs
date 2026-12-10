@@ -35,6 +35,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<Backend.Services.Carts.ICartService, Backend.Services.Carts.CartService>();
+builder.Services.AddScoped<Backend.Services.Orders.IOrderService, Backend.Services.Orders.OrderService>();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

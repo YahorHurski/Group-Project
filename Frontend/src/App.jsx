@@ -5,6 +5,7 @@ import AdminPage from './pages/AdminPage.jsx'
 import CartPage from './pages/CartPage.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import OrdersPage from './pages/OrdersPage.jsx'
 import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
 
 function AdminRoute() {
@@ -49,6 +50,7 @@ export default function App() {
                         <Route path="/" element={<CatalogPage />} />
                         <Route path="/products/:id" element={<ProductDetailsPage />} />
                         <Route path="/cart" element={<CartPage />} />
+                        <Route path="/orders" element={<OrdersPage />} />
                         <Route path="/login" element={<LoginRoute />} />
                         <Route path="/admin" element={<AdminRoute />} />
                         <Route path="*" element={<Navigate to="/" replace />} />

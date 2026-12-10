@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
+import { ordersApi } from '../services/api.js'
 
 const money = (value) => `$${Number(value).toFixed(2)}`
 
 export default function CartPage() {
-    const { user, loading: authLoading } = useAuth()
+    const { user, loading: authLoading, logout } = useAuth()
     const { cart, loading, error, reload, updateItem, removeItem } = useCart()
     const [busy, setBusy] = useState(false)
+    const navigate = useNavigate()
+    const [ordering, setOrdering] = useState(false)
+    const [orderError, setOrderError] = useState('')
 
     // Prices and stock may have changed since the cart was last loaded.
     useEffect(() => {
@@ -23,6 +27,26 @@ export default function CartPage() {
         await action()
         setBusy(false)
     }
+
+    async function placeOrder() {
+        setOrdering(true)
+        setOrderError('')
+        try {
+            const order = await ordersApi.create()
+            await reload()
+            navigate('/orders', { state: { placedOrderId: order.id } })
+        } catch (err) {
+            if (err.status === 401) logout()
+            else {
+                setOrderError(err.message)
+                reload()
+            }
+        } finally {
+            setOrdering(false)
+        }
+    }
+
+    const canOrder = cart.items.length > 0 && cart.items.every((item) => item.quantity <= item.stockQuantity)
 
     const quantityButton =
         'h-8 w-8 rounded-lg border border-slate-300 hover:bg-slate-100 disabled:opacity-40'
@@ -121,6 +145,21 @@ export default function CartPage() {
                         <div className="flex items-center justify-between border-t border-slate-200 p-4">
                             <span className="text-slate-600">Items: {cart.totalQuantity}</span>
                             <span className="text-xl font-bold">Total: {money(cart.totalPrice)}</span>
+                        </div>
+                        <div className="flex flex-col items-end gap-2 border-t border-slate-200 p-4">
+                            {orderError && (
+                                <p role="alert" className="text-sm text-red-600">
+                                    {orderError}
+                                </p>
+                            )}
+                            <button
+                                type="button"
+                                onClick={placeOrder}
+                                disabled={busy || ordering || !canOrder}
+                                className="rounded-lg bg-indigo-600 px-5 py-2 font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                            >
+                                {ordering ? 'Placing order...' : 'Place order'}
+                            </button>
                         </div>
                     </section>
                 )}

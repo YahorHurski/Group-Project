@@ -243,8 +243,8 @@ docker compose up -d --build
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding and validation (always runs, no database needed); `ProductService` filtering and `CartService` against PostgreSQL |
-| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states (loading / error / empty), API filtering, URL-synced filters, cart page, API client |
+| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding/validation and full RBAC role-restriction tests (401/403/Admin access, no database needed); `ProductService` filtering and `CartService` against PostgreSQL |
+| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states & API filtering, cart page, login/registration, role-based route guards & admin panel (`Users` tab), API client |
 
 The `ProductService` and `CartService` tests need a real PostgreSQL server because search uses `ILIKE`. Start the database first (`docker compose up -d db`); each run creates and drops its own throw-away database. Use the `TEST_DB_CONNECTION` environment variable to point to another server. When no server is reachable these tests are reported as **skipped**, not failed.
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AddToCartButton from '../components/AddToCartButton.jsx'
-import CartLink from '../components/CartLink.jsx'
+import Navbar from '../components/Navbar.jsx'
 import { productsApi } from '../services/api.js'
 
 export default function ProductDetailsPage() {
@@ -36,22 +36,7 @@ export default function ProductDetailsPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
-                    <Link to="/" className="text-xl font-bold text-indigo-600">
-                        Online Store
-                    </Link>
-                    <div className="flex items-center gap-3">
-                        <Link
-                            to="/"
-                            className="text-sm font-medium text-slate-600 hover:text-indigo-600"
-                        >
-                            &larr; Back to catalog
-                        </Link>
-                        <CartLink />
-                    </div>
-                </div>
-            </header>
+            <Navbar maxWidth="max-w-4xl" showBackToCatalog />
 
             <main className="mx-auto max-w-4xl px-4 py-8">
                 {/* Loading State */}

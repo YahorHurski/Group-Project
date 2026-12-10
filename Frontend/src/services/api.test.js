@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, productsApi, setToken } from './api.js'
+import { ApiError, adminUsersApi, productsApi, setToken } from './api.js'
 
 function jsonResponse(body, status = 200) {
     return new Response(JSON.stringify(body), {
@@ -76,5 +76,14 @@ describe('productsApi.list', () => {
 
         expect(error.status).toBe(0)
         expect(error.message).toBe('Cannot reach the server.')
+    })
+
+    it('requests /api/admin/users with the bearer token', async () => {
+        setToken('admin-jwt')
+
+        await adminUsersApi.list()
+
+        expect(requestedUrl()).toBe('/api/admin/users')
+        expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer admin-jwt')
     })
 })

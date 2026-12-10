@@ -54,14 +54,16 @@ Frontend/
 
 ---
 
-## 🛠️ Admin Panel (basic)
+## 🛠️ Admin Panel
 
-After signing in as an administrator, the app shows an admin panel with two tabs:
+After signing in as an administrator, the app shows an admin panel (`/admin`) with four tabs:
 
 * **Products** — list, create, edit and delete products (name, description, price, stock, category).
 * **Categories** — list, create, rename and delete categories.
+* **Orders** — filter orders by status and advance order statuses (`Paid`, `Shipped`, `Delivered`, `Cancelled`).
+* **Users** — view registered accounts and their roles (`Admin` / `User`).
 
-Non-admin users see an "access denied" message. The JWT is kept in `localStorage` and restored on reload (`src/context/AuthContext.jsx`); all HTTP calls go through `src/services/api.js`, which also turns API validation/conflict errors into readable messages.
+Non-admin users see an "access denied" message with a link back to the catalog, and expired tokens (`401`) automatically sign the user out. The JWT is kept in `localStorage` and restored on reload (`src/context/AuthContext.jsx`); all HTTP calls go through `src/services/api.js`, which also turns API validation/conflict errors into readable messages.
 
 During development, Vite proxies `/api` to the backend (`http://localhost:5007` by default, override with the `VITE_API_PROXY_TARGET` environment variable), so no CORS configuration is needed. Run the backend first (`docker compose up -d db`, then `dotnet run` in `Backend/`) and sign in with the seeded development admin described in the backend README.
 

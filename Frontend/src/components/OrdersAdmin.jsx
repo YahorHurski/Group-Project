@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import StatusBadge from './StatusBadge.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { adminOrdersApi } from '../services/api.js'
+import { handleAuthError } from '../utils/authError.js'
 import { formatDate, money, NEXT_STATUSES, ORDER_STATUSES } from '../utils/orders.js'
 
 const ACTION_LABELS = {
@@ -11,6 +13,7 @@ const ACTION_LABELS = {
 }
 
 export default function OrdersAdmin() {
+    const { logout } = useAuth()
     const [orders, setOrders] = useState([])
     const [filter, setFilter] = useState('')
     const [loading, setLoading] = useState(true)
@@ -22,11 +25,11 @@ export default function OrdersAdmin() {
             setOrders(await adminOrdersApi.list(filter))
             setError('')
         } catch (err) {
-            setError(err.message)
+            handleAuthError(err, logout, setError)
         } finally {
             setLoading(false)
         }
-    }, [filter])
+    }, [filter, logout])
 
     useEffect(() => {
         load()
@@ -40,7 +43,7 @@ export default function OrdersAdmin() {
             await adminOrdersApi.updateStatus(order.id, status)
             await load()
         } catch (err) {
-            setError(err.message)
+            handleAuthError(err, logout, setError)
         } finally {
             setSavingId(null)
         }

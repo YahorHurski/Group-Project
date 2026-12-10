@@ -73,22 +73,31 @@ The user interface is built with modern usability standards in mind:
 ## 🖼️ Screenshots
 
 ### Product Catalog
-![Product Catalog](docs/images/image1.png)
+![Product Catalog](docs/images/catalog.png)
 
 ### Search & API Filtering
-![Catalog Filtering](docs/images/image2.png)
+![Catalog Filtering](docs/images/catalog-filtering.png)
 
 ### Error Handling & Retry State
-![Error State](docs/images/image3.png)
+![Error State](docs/images/error-state.png)
 
-### Admin Panel
-![Admin Panel](docs/images/image.png)
+### Sign In & Registration
+![Sign In](docs/images/login.png)
 
-### Add to Cart
-![Add to Cart](docs/images/image4.jpg)
+### Shopping Cart & Checkout
+![Shopping Cart](docs/images/cart.png)
 
-### Shopping Cart
-![Shopping Cart](docs/images/image5.jpg)
+### Customer Order History
+![My Orders](docs/images/my-orders.png)
+
+### Admin Panel — Products
+![Admin Panel Products](docs/images/admin-products.png)
+
+### Admin Panel — Orders
+![Admin Panel Orders](docs/images/admin-orders.png)
+
+### Admin Panel — Users & Roles
+![Admin Panel Users](docs/images/admin-users.png)
 
 ---
 
@@ -243,8 +252,8 @@ docker compose up -d --build
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding and validation (always runs, no database needed); `ProductService` filtering and `CartService` against PostgreSQL |
-| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states (loading / error / empty), API filtering, URL-synced filters, cart page, API client |
+| Backend (xUnit) | `dotnet test Backend.Tests` | `GET /api/products` query binding/validation and full RBAC role-restriction tests (401/403/Admin access, no database needed); `ProductService` filtering and `CartService` against PostgreSQL |
+| Frontend (Vitest) | `cd Frontend && npm test` | Catalog page states & API filtering, cart page, login/registration, role-based route guards & admin panel (`Users` tab), API client |
 
 The `ProductService` and `CartService` tests need a real PostgreSQL server because search uses `ILIKE`. Start the database first (`docker compose up -d db`); each run creates and drops its own throw-away database. Use the `TEST_DB_CONNECTION` environment variable to point to another server. When no server is reachable these tests are reported as **skipped**, not failed.
 

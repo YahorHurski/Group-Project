@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useAuth } from '../context/AuthContext.jsx'
 import { categoriesApi, productsApi } from '../services/api.js'
+import { handleAuthError } from '../utils/authError.js'
 
 const emptyForm = { name: '', description: '', price: '', stockQuantity: '', categoryId: '' }
 
 export default function ProductsAdmin() {
+  const { logout } = useAuth()
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
@@ -19,11 +22,11 @@ export default function ProductsAdmin() {
       setCategories(categoryList)
       setError('')
     } catch (err) {
-      setError(err.message)
+      handleAuthError(err, logout, setError)
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [logout])
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -56,7 +59,7 @@ export default function ProductsAdmin() {
       reset()
       await load()
     } catch (err) {
-      setError(err.message)
+      handleAuthError(err, logout, setError)
     } finally {
       setSaving(false)
     }
@@ -81,7 +84,7 @@ export default function ProductsAdmin() {
       if (editingId === product.id) reset()
       await load()
     } catch (err) {
-      setError(err.message)
+      handleAuthError(err, logout, setError)
     }
   }
 

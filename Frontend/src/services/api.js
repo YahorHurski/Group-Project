@@ -89,6 +89,10 @@ export const adminOrdersApi = {
     updateStatus: (id, status) => request(`/admin/orders/${id}/status`, { method: 'PUT', body: { status } }),
 }
 
+export const adminUsersApi = {
+    list: () => request('/admin/users'),
+}
+
 export const categoriesApi = {
     list: () => request('/categories'),
     create: (data) => request('/categories', { method: 'POST', body: data }),

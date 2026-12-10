@@ -73,22 +73,31 @@ The user interface is built with modern usability standards in mind:
 ## 🖼️ Screenshots
 
 ### Product Catalog
-![Product Catalog](docs/images/image1.png)
+![Product Catalog](docs/images/catalog.png)
 
 ### Search & API Filtering
-![Catalog Filtering](docs/images/image2.png)
+![Catalog Filtering](docs/images/catalog-filtering.png)
 
 ### Error Handling & Retry State
-![Error State](docs/images/image3.png)
+![Error State](docs/images/error-state.png)
 
-### Admin Panel
-![Admin Panel](docs/images/image.png)
+### Sign In & Registration
+![Sign In](docs/images/login.png)
 
-### Add to Cart
-![Add to Cart](docs/images/image4.jpg)
+### Shopping Cart & Checkout
+![Shopping Cart](docs/images/cart.png)
 
-### Shopping Cart
-![Shopping Cart](docs/images/image5.jpg)
+### Customer Order History
+![My Orders](docs/images/my-orders.png)
+
+### Admin Panel — Products
+![Admin Panel Products](docs/images/admin-products.png)
+
+### Admin Panel — Orders
+![Admin Panel Orders](docs/images/admin-orders.png)
+
+### Admin Panel — Users & Roles
+![Admin Panel Users](docs/images/admin-users.png)
 
 ---
 

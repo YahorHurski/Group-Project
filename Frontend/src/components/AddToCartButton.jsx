@@ -1,18 +1,19 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 
 export default function AddToCartButton({ product }) {
     const { user } = useAuth()
     const { addItem, error } = useCart()
+    const location = useLocation()
     const navigate = useNavigate()
     const [status, setStatus] = useState('idle') // idle | adding | added | failed
     const inStock = product.stockQuantity > 0
 
     async function handleClick() {
         if (!user) {
-            navigate('/login')
+            navigate('/login', { state: { from: location } })
             return
         }
         setStatus('adding')

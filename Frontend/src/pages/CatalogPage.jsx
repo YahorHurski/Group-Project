@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import CartLink from '../components/CartLink.jsx'
+import { useSearchParams } from 'react-router-dom'
+import Navbar from '../components/Navbar.jsx'
 import ProductCard from '../components/ProductCard.jsx'
-import { useAuth } from '../context/AuthContext.jsx'
 import { categoriesApi, productsApi } from '../services/api.js'
 
 export default function CatalogPage() {
-    const { user, isAdmin, logout } = useAuth()
-
     // Filters live in the URL so the page is linkable and survives reloads / back navigation.
     const [searchParams, setSearchParams] = useSearchParams()
     const searchInput = searchParams.get('search') ?? ''
@@ -121,52 +118,7 @@ export default function CatalogPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">
-            {/* Top Navbar */}
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-                    <Link to="/" className="text-xl font-bold text-indigo-600">
-                        Online Store
-                    </Link>
-
-                    <nav className="flex items-center gap-3 text-sm">
-                        {isAdmin && (
-                            <Link
-                                to="/admin"
-                                className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700 hover:bg-indigo-100"
-                            >
-                                Admin panel
-                            </Link>
-                        )}
-                        <CartLink />
-                        {user && (
-                            <Link
-                                to="/orders"
-                                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100"
-                            >
-                                My orders
-                            </Link>
-                        )}
-                        {user ? (
-                            <>
-                                <span className="text-slate-600">{user.email}</span>
-                                <button
-                                    onClick={logout}
-                                    className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100"
-                                >
-                                    Sign out
-                                </button>
-                            </>
-                        ) : (
-                            <Link
-                                to="/login"
-                                className="rounded-lg bg-indigo-600 px-3 py-1.5 font-medium text-white hover:bg-indigo-700"
-                            >
-                                Sign in
-                            </Link>
-                        )}
-                    </nav>
-                </div>
-            </header>
+            <Navbar />
 
             <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
                 <div>

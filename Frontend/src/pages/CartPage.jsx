@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import Navbar from '../components/Navbar.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { ordersApi } from '../services/api.js'
@@ -10,6 +11,7 @@ export default function CartPage() {
     const { user, loading: authLoading, logout } = useAuth()
     const { cart, loading, error, reload, updateItem, removeItem } = useCart()
     const [busy, setBusy] = useState(false)
+    const location = useLocation()
     const navigate = useNavigate()
     const [ordering, setOrdering] = useState(false)
     const [orderError, setOrderError] = useState('')
@@ -20,7 +22,7 @@ export default function CartPage() {
     }, [user, reload])
 
     if (authLoading) return <p className="p-8 text-slate-500">Loading...</p>
-    if (!user) return <Navigate to="/login" replace />
+    if (!user) return <Navigate to="/login" state={{ from: location }} replace />
 
     async function change(action) {
         setBusy(true)
@@ -53,16 +55,7 @@ export default function CartPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
-                    <Link to="/" className="text-xl font-bold text-indigo-600">
-                        Online Store
-                    </Link>
-                    <Link to="/" className="text-sm font-medium text-slate-600 hover:text-indigo-600">
-                        &larr; Back to catalog
-                    </Link>
-                </div>
-            </header>
+            <Navbar maxWidth="max-w-4xl" showBackToCatalog />
 
             <main className="mx-auto max-w-4xl space-y-4 px-4 py-6">
                 <h1 className="text-2xl font-bold">Your cart</h1>
